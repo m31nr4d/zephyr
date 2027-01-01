@@ -1,0 +1,26 @@
+# Copyright (c) 2027 David Paul-Beier
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Arm Cortex-A9 MPCore private watchdog
+
+  One node describes the watchdogs of all CPUs: they share the address,
+  and each CPU reaches its own. In watchdog mode the counter asserts the
+  reset request of its CPU without an interrupt first; the interrupt is
+  used in timer mode only (WDT_FLAG_RESET_NONE with a callback).
+
+compatible: "arm,cortex-a9-twd-wdt"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    description: Private watchdog interrupt (PPI, ID 30).
+
+  clock-frequency:
+    type: int
+    required: true
+    description: PERIPHCLK frequency in Hz (CPU_3x2x on the Zynq-7000).

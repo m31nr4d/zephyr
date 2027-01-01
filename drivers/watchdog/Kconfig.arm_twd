@@ -1,0 +1,13 @@
+# Copyright (c) 2027 David Paul-Beier
+# SPDX-License-Identifier: Apache-2.0
+
+config WDT_ARM_TWD
+	bool "Arm Cortex-A9 private watchdog driver"
+	default y
+	depends on DT_HAS_ARM_CORTEX_A9_TWD_WDT_ENABLED
+	select HAS_WDT_DISABLE_AT_BOOT
+	help
+	  Enable the driver for the private watchdog of the Arm Cortex-A9
+	  MPCore. Each CPU has its own; the driver runs the one of the CPU
+	  that calls wdt_setup(), and on SMP feed and disable must be called
+	  on that CPU as well.
