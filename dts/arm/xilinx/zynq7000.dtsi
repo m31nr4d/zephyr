@@ -240,6 +240,14 @@
 			status = "okay";
 		};
 
+		awdt: watchdog@f8f00620 {
+			compatible = "arm,cortex-a9-twd-wdt";
+			reg = <0xf8f00620 0x20>;
+			interrupts = <GIC_PPI 14 IRQ_TYPE_EDGE
+				      IRQ_DEFAULT_PRIORITY>;
+			status = "disabled";
+		};
+
 		gic: interrupt-controller@f8f01000 {
 			compatible = "arm,gic-v1", "arm,gic";
 			reg = <0xf8f01000 0x1000>,
